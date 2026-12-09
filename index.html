@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Urquiza · Mapa de Entre Ríos 1851 · Muestra</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #1d1915; overflow: hidden; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+    #app { position: fixed; inset: 0; }
+    #app canvas { display: block; touch-action: none; }
+    #ui {
+      position: fixed; left: 16px; top: 16px; width: 290px; padding: 16px 18px 14px;
+      background: rgba(246, 236, 210, 0.95); color: #2e2116; border: 2px solid #4a3626; border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    }
+    #ui .kicker { font-size: 11px; letter-spacing: 0.14em; color: #9b3b26; font-weight: 700; }
+    #ui h1 { font: 600 24px/1.2 Georgia, "Noto Serif", serif; margin: 6px 0 4px; }
+    #ui p { margin: 6px 0; font-size: 13.5px; line-height: 1.45; }
+    #ui .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    #ui button {
+      font: 600 13.5px "Segoe UI", Roboto, Arial, sans-serif; padding: 9px 12px; border-radius: 8px; cursor: pointer;
+      border: 1.5px solid #4a3626; background: #fffaf0; color: #2e2116;
+    }
+    #ui button.primary { background: #7c2f1f; color: #fff6e6; border-color: #5c1f12; width: 100%; padding: 12px; font-size: 15px; }
+    #ui button:disabled { opacity: 0.45; cursor: default; }
+    #ui .keys { font-size: 12px; color: #6b5a48; margin-top: 10px; }
+    #ui kbd { background: #fffaf0; border: 1px solid #b9a88a; border-radius: 4px; padding: 0 5px; font-size: 11px; }
+    #status { font-size: 12.5px; color: #6b5a48; min-height: 1em; }
+    #btn-hide { position: absolute; right: 10px; top: 10px; padding: 2px 8px !important; font-size: 12px !important; }
+    #ui.collapsed { width: auto; padding: 8px 12px; }
+    #ui.collapsed > :not(#btn-hide):not(.kicker) { display: none; }
+    #ui.collapsed #btn-hide { position: static; margin-left: 10px; }
+    #ui.collapsed .kicker { display: inline; }
+    #ui.in-xr { opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="ui">
+    <span class="kicker">URQUIZA · SALA 1 · MUESTRA</span>
+    <button id="btn-hide" title="Ocultar (H)">–</button>
+    <h1>Entre Ríos, 1851</h1>
+    <p>Colocá estancias, saladeros y puertos en el mapa y mirá hacia dónde va todo el comercio de la provincia.</p>
+    <div class="row"><button id="btn-ar" class="primary">Entrar en realidad mixta</button></div>
+    <p id="status"></p>
+    <div class="row">
+      <button id="btn-complete">Completar</button>
+      <button id="btn-reset">Reiniciar</button>
+    </div>
+    <div class="keys">Arrastrá las piezas con el mouse · arrastrá el fondo para girar · rueda para acercar · <kbd>C</kbd> completar · <kbd>R</kbd> reiniciar · <kbd>H</kbd> ocultar</div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
